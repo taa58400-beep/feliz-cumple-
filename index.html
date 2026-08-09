@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Elena ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Librería Turn.js / jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"></script>
+</head>
+<body>
+
+    <!-- Puntos brillantes de fondo (Estrellas pequeñas titilantes) -->
+    <div class="puntos-brillantes" id="puntos"></div>
+
+    <!-- Constelación clara "TE QUIERO" -->
+    <div class="constelacion-texto">
+        <span class="letra-constelacion">T E</span>
+        <span class="letra-constelacion">Q U I E R O</span>
+    </div>
+
+    <!-- Lluvia decorativa de corazones, estrellas, rosas y cerezos -->
+    <div class="lluvia-decorativa" id="lluvia"></div>
+
+    <!-- Botón de música flotante -->
+    <button id="btnControlMusica" style="display: none;">🎵</button>
+
+    <!-- PANTALLA 1: Portada y Cuenta Regresiva -->
+    <div id="pantallaInicio" class="seccion-pantalla">
+        <div class="contenedor-centrado">
+            <h1 id="tituloPortada">¿Tienes un momento? ✨</h1>
+            <button id="btnEmpezar" class="btn-central" style="display: none;">Presiona aquí</button>
+            
+            <!-- Contenedor de la cuenta regresiva bloqueada -->
+            <div id="contenedorCuentaRegresiva" style="text-align: center; color: #fff; margin-top: 20px;">
+                <p style="font-style: italic; color: #ffd1dc; margin-bottom: 12px;">🔒 Esta sorpresa se abrirá el 9 de agosto:</p>
+                <div id="relojRegresiva" style="font-size: 1.3rem; font-weight: bold; letter-spacing: 1px; background: rgba(0,0,0,0.25); padding: 12px 18px; border-radius: 12px; display: inline-block; border: 1px solid rgba(255,255,255,0.1);">
+                    <span id="dias">00</span> días : <span id="horas">00</span> hrs : <span id="minutos">00</span> min : <span id="segundos">00</span> seg
+                </div>
+            </div>
+
+            <div id="seccionPregunta" style="display: none;">
+                <h2>¿Eres Elena? 🌸</h2>
+                <div class="botones-verificacion">
+                    <button id="btnSi">Sí, soy yo</button>
+                    <button id="btnNo">No</button>
+                </div>
+                <p id="mensajeError"></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PANTALLA 1.5: El Sobre 3D Sorpresa -->
+    <div id="pantallaSobre" class="seccion-pantalla" style="display: none;">
+        <div class="contenedor-centrado" id="clicSobre">
+            <div class="contenedor-sobre-3d">
+                <div class="tapa-3d" id="tapaSobre"></div>
+                <div class="bolsillo-frontal"></div>
+                <span class="sello-corazon" id="selloCorazon">💌</span>
+            </div>
+            <p class="texto-sobre">Haz clic para abrir tu carta especial ✉️</p>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: El Libro Interactivo de la Carta -->
+    <div id="pantallaCarta" class="seccion-pantalla" style="display: none;">
+        <div id="carta">
+            <div id="book">
+                
+                <!-- PÁGINA 1: Portada -->
+                <div class="page pagina-portada-libro">
+                    <div class="contenido-portada-libro">
+                        <div class="icono-flor">🌸 💌</div>
+                        <h2>Para Elena ✨</h2>
+                        <p class="sub-portada">"Con cariño y amor espero te guste"</p>
+                        <button onclick="$('#book').turn('next');" class="btn-nav-pagina" style="margin-top: 15px;">
+                            Siguiente ➔
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PÁGINA 2: Izquierda (Interior 1) -->
+                <div class="page">
+                    <div class="contenido-pagina">
+                        <h2>Elena 🌸,</h2>
+                        <p>No quería dejar pasar este día sin hacer <span class="resaltado">algo distinto</span>.</p>
+                        <p>Aunque recién llevamos un par de semanas hablándonos, desde la primera conversación sentí que contigo no se trataba de una charla cualquiera. ✨</p>
+                        <p>Tienes algo que intriga y que <span class="resaltado">llama la atención</span> desde el primer momento. 🤭</p>
+                    </div>
+                    <div class="contenedor-boton-pagina">
+                        <button onclick="$('#book').turn('previous');" class="btn-nav-pagina">
+                            ← Atrás
+                        </button>
+                    </div>
+                    <span class="numero-pagina">1</span>
+                </div>
+
+                <!-- PÁGINA 3: Derecha (Interior 2) -->
+                <div class="page">
+                    <div class="contenido-pagina">
+                        <p>Hay una vibra entre los dos que es imposible no notar.</p>
+                        <p>Hablar contigo se siente natural, pero al mismo tiempo deja esa tensión curiosa, esas ganas de querer saber más de ti y de no dejar la conversación a medias. 🌟</p>
+                    </div>
+                    <div class="contenedor-boton-pagina">
+                        <button onclick="$('#book').turn('next');" class="btn-nav-pagina">
+                            Siguiente ➔
+                        </button>
+                    </div>
+                    <span class="numero-pagina">2</span>
+                </div>
+
+                <!-- PÁGINA 4: Izquierda / Última (Con botón para ir al Álbum) -->
+                <div class="page">
+                    <div class="contenido-pagina">
+                        <h2>Un pequeño detalle 💕</h2>
+                        <p>Me alegra mucho haber coincidido contigo en este momento. Espero que este pequeño detalle te haya sacado una sonrisa.</p>
+                        <p>¡Sigamos conversando y descubriendo más cosas! 🌸✨</p>
+                        <!-- Botón para saltar al Álbum de Fotos -->
+                        <button onclick="abrirAlbumFotos()" class="btn-nav-pagina" style="margin-top: 15px;">
+                            Ver Álbum de Fotos 📸
+                        </button>
+                    </div>
+                    <div class="contenedor-boton-pagina">
+                        <button onclick="$('#book').turn('previous');" class="btn-nav-pagina">
+                            ← Atrás
+                        </button>
+                    </div>
+                    <span class="numero-pagina">3</span>
+                </div>
+
+            </div> <!-- Cierra #book -->
+        </div>     <!-- Cierra #carta -->
+    </div>         <!-- Cierra #pantallaCarta -->
+
+    <!-- PANTALLA 3: El Álbum de Fotos Interactivo (9 Páginas) -->
+    <div id="pantallaAlbum" class="seccion-pantalla" style="display: none;">
+        <div id="albumFotos">
+            
+            <!-- PÁGINA 1: Portada del Álbum -->
+            <div class="page pagina-foto">
+                <div class="marco-foto">
+                    <img src="8.jpg" alt="Portada de Elena" class="imagen-recuerdo">
+                </div>
+                <p class="descripcion-foto">Un poquito de la dueña de mis pensamientos... 🤭✨</p>
+                <div class="contenedor-boton-pagina">
+                    <button onclick="$('#albumFotos').turn('next');" class="btn-nav-pagina">Abrir Álbum ➔</button>
+                </div>
+                <span class="numero-pagina">1</span>
+            </div>
+
+           <!-- PÁGINA 2: Interior Izquierda (Foto 2.png) -->
+            <div class="page pagina-foto">
+                <div class="marco-foto">
+                    <img src="2.jpg" alt="Foto 2" class="imagen-recuerdo">
+                </div>
+                <p class="descripcion-foto">Y pensar que todo empezó con un simple mensaje... quien diría. 🌸</p>
+                <div class="contenedor-boton-pagina">
+                    <button onclick="$('#albumFotos').turn('previous');" class="btn-nav-pagina">← Atrás</button>
+                </div>
+                <span class="numero-pagina">2</span>
+            </div>
+
+            <!-- PÁGINA 3: Interior Derecha (Foto 3.png) -->
+            <div class="page pagina-foto">
+                <div class="marco-foto">
+                    <img src="1.jpg" alt="Foto 3" class="imagen-recuerdo">
+                </div>
+               <p class="descripcion-foto">Esa sonrisa tuya debería ser ilegal, bebé. Me encantas. 💫</p>
+                <div class="contenedor-boton-pagina">
+                    <button onclick="$('#albumFotos').turn('next');" class="btn-nav-pagina">Siguiente ➔</button>
+                </div>
+                <span class="numero-pagina">3</span>
+            </div>
+
+            <!-- PÁGINA 4: Interior Izquierda (Foto 3.jpg) -->
+            <div class="page pagina-foto">
+                <div class="marco-foto">
+                    <img src="3.jpg" alt="Foto 3" class="imagen-recuerdo">
+                </div>
+                <p class="descripcion-foto">Cada vez que hablamos, haces que mis días sean mejores. 🙈💖</p>
+                <div class="contenedor-boton-pagina">
+                    <button onclick="$('#albumFotos').turn('previous');" class="btn-nav-pagina">← Atrás</button>
+                </div>
+                <span class="numero-pagina">4</span>
+            </div>
+
+            <!-- PÁGINA 5: Interior Derecha (Foto 4.jpg) -->
+            <div class="page pagina-foto">
+                <div class="marco-foto">
+                    <img src="4.jpg" alt="Foto 4" class="imagen-recuerdo">
+                </div>
+                <p class="descripcion-foto">Una indirecta muy directa: te quiero más de lo que imaginas. 💌</p>
+                <div class="contenedor-boton-pagina">
+                    <button onclick="$('#albumFotos').turn('next');" class="btn-nav-pagina">Siguiente ➔</button>
+                </div>
+                <span class="numero-pagina">5</span>
+            </div>
+
+            <!-- PÁGINA 6: Interior Izquierda (Foto 6.jpg) -->
+            <div class="page pagina-foto">
+                <div class="marco-foto">
+                    <img src="6.jpg" alt="Foto 6" class="imagen-recuerdo">
+                </div>
+                <p class="descripcion-foto">Y yo aquí, queriendo verte más seguido... ¿para cuándo? 🤭✨</p>
+                <div class="contenedor-boton-pagina">
+                    <button onclick="$('#albumFotos').turn('previous');" class="btn-nav-pagina">← Atrás</button>
+                </div>
+                <span class="numero-pagina">6</span>
+            </div>
+
+            <!-- PÁGINA 7: Interior Derecha (Foto 7.jpg) -->
+            <div class="page pagina-foto">
+                <div class="marco-foto">
+                    <img src="7.jpg" alt="Foto 7" class="imagen-recuerdo">
+                </div>
+                <p class="descripcion-foto">Definitivamente, de lo mejor que me ha pasado este año. 🌹</p>
+                <div class="contenedor-boton-pagina">
+                    <button onclick="$('#albumFotos').turn('next');" class="btn-nav-pagina">Siguiente ➔</button>
+                </div>
+                <span class="numero-pagina">7</span>
+            </div>
+
+            <!-- PÁGINA 8: Interior Izquierda (Dedicatoria final) -->
+            <div class="page">
+                <div class="contenido-pagina">
+                    <h2>Un pequeño secreto... 💕</h2>
+                    <p>Me encantas muchísimo, y aunque a veces no lo diga todo, siempre estás en mi mente.</p>
+                    <p>Te quiero, hermosa. 🌸✨</p>
+                </div>
+                <div class="contenedor-boton-pagina">
+                    <button onclick="$('#albumFotos').turn('previous');" class="btn-nav-pagina">← Atrás</button>
+                </div>
+                <span class="numero-pagina">8</span>
+            </div>
+
+            <!-- PÁGINA 9: Contraportada del Álbum -->
+            <div class="page pagina-foto">
+                <div class="marco-foto">
+                    <img src="9.jpg" alt="Foto final" class="imagen-recuerdo">
+                </div>
+                <p class="descripcion-foto">Continuará... porque esto recién empieza contigo, mi niña 💌</p>
+                <div class="contenedor-boton-pagina">
+                    <button onclick="$('#albumFotos').turn('page', 1);" class="btn-nav-pagina">Volver al inicio ↺</button>
+                </div>
+                <span class="numero-pagina">9</span>
+            </div>
+
+        </div> <!-- Cierra #albumFotos -->
+    </div>     <!-- Cierra #pantallaAlbum -->
+         
+    <!-- Script para generar el fondo de estrellas y lluvia -->
+    <script>
+        const contenedorPuntos = document.getElementById('puntos');
+        for (let i = 0; i < 60; i++) {
+            const span = document.createElement('span');
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.top = Math.random() * 100 + 'vh';
+            const tamaño = Math.random() * 3 + 1;
+            span.style.width = tamaño + 'px';
+            span.style.height = tamaño + 'px';
+            span.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+            span.style.animationDelay = (Math.random() * 3) + 's';
+            contenedorPuntos.appendChild(span);
+        }
+
+        const elementos = ['💖', '⭐', '🌹', '🌸', '✨', '💕'];
+        const contenedorLluvia = document.getElementById('lluvia');
+
+        for (let i = 0; i < 25; i++) {
+            const span = document.createElement('span');
+            span.innerText = elementos[Math.floor(Math.random() * elementos.length)];
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.top = -Math.random() * 20 + 'vh';
+            span.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            span.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            span.style.animationDelay = (Math.random() * 5) + 's';
+            contenedorLluvia.appendChild(span);
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

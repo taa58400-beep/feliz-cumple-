@@ -1,0 +1,612 @@
+/* ==========================================================
+   CSS FINAL: FONDO OSCURO, PUNTOS BRILLANTES, LLUVIA LUMINOSA Y LIBRO
+   ========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fondo general oscuro */
+body {
+    background: #0f0c1b;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Contenedor de puntos brillantes de fondo (Estrellas pequeñas titilantes) */
+.puntos-brillantes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.puntos-brillantes span {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+    animation: parpadear 3s infinite ease-in-out;
+}
+
+@keyframes parpadear {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+        box-shadow: 0 0 10px #ff758c, 0 0 20px #ff7eb3;
+    }
+}
+
+/* Contenedor de la lluvia de elementos brillantes */
+.lluvia-decorativa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.lluvia-decorativa span {
+    position: absolute;
+    display: block;
+    top: -10%;
+    animation: caer linear infinite;
+    text-shadow: 0 0 8px #ff758c, 0 0 15px #ff7eb3, 0 0 25px #ffffff;
+    filter: drop-shadow(0 0 5px rgba(255, 117, 140, 0.8));
+}
+
+@keyframes caer {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+    }
+}
+
+/* ==========================================================
+   CONTROL Y GESTIÓN DE PANTALLAS
+   ========================================================== */
+.seccion-pantalla {
+    width: 100vw;
+    height: 100vh;
+    display: none; /* Por defecto todas ocultas para evitar solapamientos */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+}
+
+/* Forzamos que la pantalla de inicio sea la única visible al cargar */
+#pantallaInicio {
+    display: flex !important;
+}
+
+/* Contenedor central con resplandor elegante */
+.contenedor-centrado {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: linear-gradient(135deg, rgba(255, 117, 140, 0.25), rgba(255, 126, 179, 0.1));
+    padding: 45px;
+    border-radius: 25px;
+    border: 2px solid rgba(255, 182, 193, 0.6);
+    box-shadow: 0 0 30px rgba(255, 117, 140, 0.4), inset 0 0 20px rgba(255, 117, 140, 0.2);
+    backdrop-filter: blur(8px);
+}
+
+/* Estilo del título en la portada */
+.contenedor-centrado h1 {
+    color: #ff758c;
+    font-size: 2.3rem;
+    font-family: 'Georgia', serif;
+    text-shadow: 0 0 15px rgba(255, 117, 140, 0.8);
+}
+
+/* Botón principal con resplandor intenso y constante */
+.btn-central, #btnEmpezar {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: #ffffff;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 117, 140, 0.8), 0 0 40px rgba(255, 126, 179, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: pulsoBrillo 2s infinite alternate;
+}
+
+@keyframes pulsoBrillo {
+    0% {
+        box-shadow: 0 0 15px rgba(255, 117, 140, 0.6), 0 0 30px rgba(255, 126, 179, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 25px rgba(255, 117, 140, 1), 0 0 50px rgba(255, 126, 179, 0.8);
+    }
+}
+
+.btn-central:hover, #btnEmpezar:hover {
+    transform: scale(1.08);
+}
+
+/* ==========================================================
+   ESTILOS PARA EL SOBRE 3D REALISTA Y CENTRADO
+   ========================================================== */
+#pantallaSobre {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+#pantallaSobre .contenedor-centrado {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.contenedor-sobre-3d {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #ff5270;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 117, 140, 0.8);
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+.contenedor-sobre-3d:hover {
+    transform: scale(1.05);
+}
+
+/* Solapa superior que se abre en 3D */
+.tapa-3d {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #ff758c;
+    transform-origin: top;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 4;
+}
+
+/* Bolsillo frontal */
+.bolsillo-frontal {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid #ff3355;
+    border-right: 150px solid #ff3355;
+    border-bottom: 110px solid #ff405f;
+    border-radius: 0 0 15px 15px;
+    z-index: 3;
+}
+
+/* Sello de corazón en 3D */
+.sello-corazon {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.8rem;
+    z-index: 5;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    transition: opacity 0.3s ease;
+}
+
+.texto-sobre {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 117, 140, 0.8);
+    margin-top: 15px;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* Clase dinámica para abrir la solapa hacia atrás en 3D */
+.abrir-tapa-3d {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* ==========================================================
+   ESTILO DE LOS LIBROS Y PÁGINAS (Turn.js)
+   ========================================================== */
+#pantallaCarta, #pantallaAlbum {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}
+
+#book, #albumFotos {
+    width: 760px;
+    height: 500px;
+}
+
+.page {
+    background: linear-gradient(135deg, #d81b60 0%, #ad1457 100%) !important;
+    color: #ffffff;
+    padding: 30px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid #c2185b;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decoración con flores y destellos en las esquinas */
+.page::before {
+    content: "🌸";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 14px;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.page::after {
+    content: "✨";
+    position: absolute;
+    bottom: 25px;
+    right: 15px;
+    font-size: 14px;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.contenido-pagina {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+.page h2 {
+    color: #ffffff !important;
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+    font-family: 'Georgia', serif;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.page p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #ffffff !important;
+    margin-bottom: 10px;
+}
+
+.resaltado {
+    color: #ffe082 !important;
+    font-weight: bold;
+}
+
+.numero-pagina {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8) !important;
+    position: relative;
+    z-index: 2;
+    font-weight: 600;
+}
+
+/* Botones de navegación en páginas generales */
+.btn-nav-pagina {
+    background-color: #ffffff !important;
+    color: #ad1457 !important;
+    border: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+.btn-nav-pagina:hover {
+    background-color: #fff0f5 !important;
+    transform: scale(1.05);
+}
+
+.contenedor-boton-pagina {
+    margin-top: 10px;
+    z-index: 3;
+}
+
+/* ==========================================================
+   ESTILOS PARA LA PORTADA INTERIOR DEL LIBRO (AMPLIADA)
+   ========================================================== */
+.pagina-portada-libro {
+    background: linear-gradient(135deg, #d81b60, #ff758c) !important;
+    color: #ffffff !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 40px !important;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.contenido-portada-libro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    z-index: 2;
+    width: 100%;
+}
+
+.contenido-portada-libro .icono-flor {
+    font-size: 5.5rem !important;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+    animation: pulsoFlor 2s infinite alternate;
+}
+
+@keyframes pulsoFlor {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+.contenido-portada-libro h2 {
+    color: #ffffff !important;
+    font-size: 3rem !important;
+    font-family: 'Georgia', serif;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+}
+
+.contenido-portada-libro .sub-portada {
+    font-size: 1.35rem !important;
+    color: #ffe6eb;
+    font-weight: 500;
+    font-style: italic;
+    max-width: 90%;
+    line-height: 1.5;
+}
+
+/* Botón Siguiente de la portada más grande y llamativo */
+.pagina-portada-libro .btn-nav-pagina {
+    font-size: 1.2rem !important;
+    padding: 12px 30px !important;
+    margin-top: 20px !important;
+    border-radius: 30px !important;
+}
+
+/* Botón flotante de música */
+#btnControlMusica {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    font-size: 1.2rem;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+/* ==========================================================
+   CONSTELACIÓN CLARA Y BRILLANTE "TE QUIERO"
+   ========================================================== */
+.constelacion-texto {
+    position: absolute;
+    top: 8vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 18px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    animation: aparecerConstelacion 10s infinite ease-in-out;
+}
+
+.letra-constelacion {
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 10px #ffffff, 0 0 20px #ff758c, 0 0 35px #ff7eb3, 0 0 50px #ff758c;
+    letter-spacing: 3px;
+}
+
+@keyframes aparecerConstelacion {
+    0%, 40%, 100% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.95);
+    }
+    55%, 85% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+/* Estilos de la pregunta de verificación y botones */
+.botones-verificacion {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+#btnSi {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 117, 140, 0.8);
+    transition: transform 0.2s ease;
+}
+
+#btnSi:hover {
+    transform: scale(1.08);
+}
+
+#btnNo {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#btnNo:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+#mensajeError {
+    color: #ffb3c1;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255, 117, 140, 0.6);
+}/* ==========================================================
+   ESTILOS PARA EL ÁLBUM DE FOTOS (TURN.JS)
+   ========================================================== */
+.pagina-portada-album {
+    background: linear-gradient(135deg, #ad1457, #6a1b9a) !important;
+    color: #ffffff !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px !important;
+}
+
+.contenido-portada-album {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    z-index: 2;
+}
+
+.icono-album {
+    font-size: 4.5rem;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+}
+
+.pagina-portada-album h2 {
+    font-size: 2.5rem !important;
+    font-family: 'Georgia', serif;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.sub-album {
+    font-size: 1.2rem;
+    color: #ffd1dc;
+    font-style: italic;
+}
+
+/* Estilo para las páginas con fotos */
+.pagina-foto {
+    background: linear-gradient(135deg, #d81b60 0%, #ad1457 100%) !important;
+    padding: 25px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.marco-foto {
+    background: #ffffff;
+    padding: 10px 10px 25px 10px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    width: 240px;
+    height: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease;
+    margin-top: 10px;
+}
+
+.marco-foto:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.imagen-recuerdo {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.descripcion-foto {
+    font-size: 0.9rem !important;
+    color: #ffe6eb !important;
+    font-style: italic;
+    margin-top: 8px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    max-width: 90%;
+}
